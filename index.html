@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light" data-club-accent="emerald">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>TEAMUP — Editorial Club Operating System</title>
     <meta
       name="description"
@@ -387,6 +387,40 @@ section.editorial-grain:has(h1) h1 span:last-child{color:#ff824b}
 section.editorial-grain:has(h1)>.my-10{margin-bottom:12px}
 section.editorial-grain:has(h1) .text-2xl{font-size:26px}
 }
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TEAMUP">
+<style>
+@media(max-width:767px){
+html{-webkit-text-size-adjust:100%;scroll-padding-block:75px 95px}
+body{padding-top:env(safe-area-inset-top);padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+nav.fixed{padding-bottom:max(6px,env(safe-area-inset-bottom));padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+main{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
+button,select{touch-action:manipulation}
+input:not([type=checkbox],[type=radio]),select,textarea{font-size:16px!important}
+#matchDesk button,#playlab button,#camp button,.campLinks button,nav.fixed button{min-height:46px}
+#playlab{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}
+#playlab .labHead{position:sticky;top:-1px;background:#101b1c;z-index:2}
+#playlab .exit{min-width:46px}
+#playlab .steps{scroll-snap-type:x proximity}
+#playlab .steps button{scroll-snap-align:center}
+#playlab .labTools{flex-wrap:wrap}
+#playlab .labTools button{white-space:nowrap}
+section.editorial-grain:has(h1){min-height:clamp(295px,43svh,425px);padding:16px 20px}
+section.editorial-grain:has(h1)>.my-10{margin:54px 0 16px}
+section.editorial-grain:has(h1) .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+section.editorial-grain:has(h1) .grid>div{display:block}
+section.editorial-grain:has(h1) .grid span{display:block;font-size:11px}
+section.bg-canvas:has(.my-auto){padding:14px 20px}
+section.bg-canvas .my-auto{padding:20px 0}
+section.bg-canvas .my-auto .h-12{min-height:52px}
+#matchDesk .deskBrand h1{font-size:clamp(24px,7.4vw,32px)}
+#matchDesk .showgrid .gameArt{min-height:243px}
+#matchDesk .showgrid .labCard{min-height:160px}
+#matchDesk .rail button{padding:11px 4px}
+#matchDesk .reel{scroll-snap-type:x proximity}
+#matchDesk .reel button{scroll-snap-align:center}
+}
+@media(max-width:359px){#matchDesk .rsvp span{display:none}#playlab .labTools button{padding-inline:5px}#matchDesk .labCard>div button{padding-inline:9px}}
+@media(max-width:389px){header.sticky .w-auto{min-width:0;max-width:calc(100vw - 204px)}header.sticky .w-auto p.truncate{max-width:65px}header.sticky{padding-inline:6px}header.sticky>div{gap:3px}}
 </style></head>
   <body>
     <div id="root"></div>
@@ -633,6 +667,7 @@ function renderLab(){
  '<div class="labTools">'+B('save',T('保存方案','Save','Guardar','Simpan'),'hot')+B('png',T('导出战术图 ↓','PNG ↓','PNG ↓','PNG ↓'),'paper')+'</div>'+
  B('share',T('↓　下载可播放战术网页','↓ Offline replay HTML','↓ Repetición HTML','↓ Ulangan HTML'),'replay')+'<p id="labStatus" role="status">'+(dirty?T('未保存','Unsaved'):plans.some(x=>x.id===plan.id)?T('已保存至此浏览器','Saved in this browser','Guardado local','Disimpan'):T('独立副本 · 不修改原首发','Independent copy of lineup','Copia de alineación','Salinan barisan'))+'</p></div></div>'
  const c=q('#board')
+ const steps=q('.steps',modal);if(steps)steps.scrollLeft=Math.max(0,step*58-steps.clientWidth/2+30)
  q('#coach').textContent=f.note||T('点「下一步」复制当前站位，再拖动球员或足球。虚线表示跑位或传球。','Add a step, then drag players or ball. Dashes mark routes.','Añade un paso y arrastra las fichas.','Tambah langkah dan gerakkan pemain.')
  draw()
  const pos=e=>{const a=c.getBoundingClientRect(),u=Math.min(c.width,c.height)/690,W=c.width/u,H=c.height/u,x=(e.clientX-a.left)*W/a.width,y=(e.clientY-a.top)*H/a.height
